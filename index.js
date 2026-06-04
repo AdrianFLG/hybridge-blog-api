@@ -114,9 +114,6 @@ passport.use('jwt', new JwtStrategy(
  * type: string
  * example: Bienvenido a la API de Hybridge Blog Posts
  */
-app.get("/", (req, res) => {
-  res.json({ message: "Bienvenido a la API de Hybridge Blog Posts" });
-});
 
 // ==========================================
 // 3. RUTAS DE AUTENTICACIÓN Y USUARIOS
