@@ -2,31 +2,12 @@
 const express = require("express");
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// === CONFIGURACIÓN DE SWAGGER (ASEGURA ESTAS 3 LÍNEAS) ===
 const swaggerUi = require('swagger-ui-express');
-const swaggerJsdoc = require('swagger-jsdoc');
-const swaggerOptions = {
-  definition: {
-    openapi: '3.0.0',
-    info: {
-      title: 'Hybridge Blog API',
-      version: '1.0.0',
-      description: 'Documentación oficial de la API de Hybridge Blog Posts con autenticación JWT.',
-    },
-    servers: [
-      {
-        url: 'https://hybridge-blog-api-v2.onrender.com',
-        description: 'Servidor de Producción',
-      },
-      {
-        url: 'http://localhost:3000',
-        description: 'Servidor Local',
-      }
-    ],
-  },
-  apis: ['./index.js'], // Indicamos que las definiciones de las rutas estarán en este mismo archivo
-};
-const swaggerDocs = swaggerJsdoc(swaggerOptions);
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
+const swaggerDocument = require('./swagger.json');
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+// ========================================================
 
 // 1. IMPORTAR DEPENDENCIAS DE AUTENTICACIÓN Y SEGURIDAD
 const passport = require('passport');
@@ -98,23 +79,6 @@ passport.use('jwt', new JwtStrategy(
 // ==========================================
 // RUTA BASE ORIGINAL DOCUMENTADA
 // ==========================================
-/**
- * @openapi
- * /:
- * get:
- * summary: Retorna el mensaje de bienvenida de la API
- * responses:
- * 200:
- * description: Respuesta exitosa
- * content:
- * application/json:
- * schema:
- * type: object
- * properties:
- * message:
- * type: string
- * example: Bienvenido a la API de Hybridge Blog Posts
- */
 app.get("/", (req, res) => {
   res.json({ message: "Bienvenido a la API de Hybridge Blog Posts" });
 });
